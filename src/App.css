@@ -1,0 +1,248 @@
+:root {
+  --one: rgb(255, 179, 93);
+  --two: rgb(92, 255, 138);
+  --three: #8d5cff;
+  --four: rgb(92, 182, 255);
+  --five: rgb(255, 92, 108);
+
+  --shadow: 8px 8px 4px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial;
+  /* background: var(--one); */
+  color: rgb(0, 0, 0);
+}
+
+.title {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.app {
+  box-sizing: border-box;
+  margin: 3rem;
+  text-align: center;
+  padding: 2rem;
+  /* height: 90vh; */
+
+  background-color: var(--one);
+
+  /* box-shadow: 10px 10px black; */
+  border-radius: 40px;
+  /* border: 10px solid black; */
+}
+
+.game {
+  /* height: 100%; */
+  margin: 2rem auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex-direction: column;
+}
+
+button {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  background: #d4a373;
+  color: black;
+  cursor: pointer;
+}
+
+.card {
+  margin: 20px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin: 10px auto;
+  justify-content: center;
+
+  align-items: center;
+}
+
+.options button {
+  width: 60%;
+}
+
+input{
+  margin: 0.5rem auto;
+  width: 60%;
+  padding: 10px;
+  border: none;
+  background: #ffffff;
+  color: black;
+  font-size: large;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 1rem;
+}
+
+button {
+  margin: 0.5rem auto;
+  padding: 10px 20px;
+  border: none;
+  background: #ffffff;
+  color: black;
+  font-size: large;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 1rem;
+}
+
+button:hover {
+  box-shadow: var(--shadow);
+}
+
+.quiz {
+  padding: 1rem;
+
+  width: 80%;
+  background-color: var(--three);
+  box-shadow: var(--shadow);
+}
+
+.scoreboard {
+  /* margin: 2rem; */
+  width: 80%;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  background-color: var(--two);
+}
+
+.setup {
+  /* padding: 2rem; */
+  /* background-color: var(--five); */
+  /* box-shadow: var(--shadow); */
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+
+.players {
+  width: 100%;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  text-align: center;
+
+}
+
+.players button {
+  /* padding: 5px 10px; */
+  margin-top: 0px;
+  font-size: small;
+}
+
+.players table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  /* border-radius: 16px; */
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-family: Arial, sans-serif;
+}
+
+.players thead {
+  background: var(--three);
+  color: white;
+}
+
+.players th {
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.players td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.players tbody tr {
+  transition: 0.25s ease;
+}
+
+.players tbody tr:hover {
+  background-color: #faf3e0;
+  transform: scale(1.01);
+}
+
+.players tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* score highlight */
+.players td:nth-last-child(2) {
+  font-weight: bold;
+  color: #84ca72;
+}
+.players td:last-child {
+  /* width: 10px; */
+}
+
+/* mobile responsive */
+@media (max-width: 600px) {
+  .players {
+    padding: 10px;
+  }
+
+  .players th,
+  .players td {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+.popup>div {
+  /* border: 10px solid black; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  width: 400px;
+  height: 200px;
+  background-color: var(--four);
+  box-shadow: var(--shadow);
+
+}
+
+.popup h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+

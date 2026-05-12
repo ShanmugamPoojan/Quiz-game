@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What does AI stand for?",
+    "options": ["Artificial Intelligence", "Automated Interface", "Advanced Internet", "Applied Innovation"],
+    "answer": "Artificial Intelligence"
+  },
+  {
+    "question": "Which company owns ChatGPT?",
+    "options": ["Google", "Microsoft", "OpenAI", "Meta"],
+    "answer": "OpenAI"
+  },
+  {
+    "question": "What is the stock market?",
+    "options": ["Place to buy groceries", "Platform for trading shares", "Banking system", "Crypto exchange"],
+    "answer": "Platform for trading shares"
+  },
+  {
+    "question": "Which technology is used in blockchain?",
+    "options": ["Centralized database", "Distributed ledger", "Cloud storage", "Local storage"],
+    "answer": "Distributed ledger"
+  }
+]
