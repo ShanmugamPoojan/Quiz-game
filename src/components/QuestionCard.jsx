@@ -1,15 +1,48 @@
-function QuestionCard({ question, onAnswer }) {
+function QuestionCard({
+  question,
+  onAnswer,
+  selectedAnswer,
+  showAnswer,
+}) {
   return (
-    <div className="card">
-      <h3>{question.question}</h3>
+    <div>
+      <h2>{question.question}</h2>
 
       <div className="options">
-        {question.options.map((opt, i) => (
-          <button key={i} onClick={() => onAnswer(opt)}>
-            {opt}
-          </button>
-        ))}
+        {question.options.map((opt, i) => {
+          let className = "";
+
+          if (showAnswer) {
+            if (opt === question.answer) {
+              className = "correct";
+            } else if (opt === selectedAnswer) {
+              className = "wrong";
+            }
+          }
+
+          return (
+            <button
+              key={i}
+              className={className}
+              disabled={showAnswer}
+              onClick={() => onAnswer(opt)}
+            >
+              {opt}
+            </button>
+          );
+        })}
       </div>
+
+      {showAnswer && (
+        <div className="explanation">
+          <h3>
+            {selectedAnswer === question.answer
+              ? "✅ Correct"
+              : "❌ Wrong"}
+          </h3>
+          <p>{question.description}</p>
+        </div>
+      )}
     </div>
   );
 }

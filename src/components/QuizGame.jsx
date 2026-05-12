@@ -7,102 +7,145 @@ function QuizGame({ players }) {
   const [currentQ, setCurrentQ] = useState(0);
   const [currentPlayer, setCurrentPlayer] = useState(0);
   const [timer, setTimer] = useState(20);
-  const [passCount, setPassCount] = useState(0);
   const [playerState, setPlayerState] = useState(players);
-  const [timeUp, setTimeUp] = useState(false);
 
-  // TIMER
+  const [answers, setAnswers] = useState({});
+  const [showAnswer, setShowAnswer] = useState(false);
+
+  const question = questions[currentQ];
+
   useEffect(() => {
-    if (timer === 0) {
-      setTimeUp(true);
-      return;
-    }
-
-    if (timeUp) return;
+    if (showAnswer) return;
 
     const interval = setInterval(() => {
-      setTimer((t) => t - 1);
+      setTimer((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [timer, timeUp]);
-
-  // NEXT QUESTION (ONLY ON ACTION)
-  const nextQuestion = () => {
-    setTimer(2000);
-    setPassCount(0);
-    setTimeUp(false);
-
-    setCurrentPlayer((prev) => (prev + 1) % playerState.length);
-    setCurrentQ((prev) => prev + 1);
-  };
+  }, [currentQ, showAnswer]);
 
   const handleAnswer = (selected) => {
-    if (timeUp) return;
+    if (answers[currentQ]) return;
 
-    const correct = questions[currentQ].answer;
-    let updated = [...playerState];
+    const isCorrect = selected === question.answer;
 
-    if (selected === correct) {
-      const points = passCount === 0 ? 1 : 0.5;
-      updated[currentPlayer].score += points;
+    const updatedPlayers = [...playerState];
+
+    if (isCorrect) {
+      updatedPlayers[currentPlayer].score += 1;
     }
 
-    setPlayerState(updated);
-    nextQuestion();
+    setPlayerState(updatedPlayers);
+
+    setAnswers({
+      ...answers,
+      [currentQ]: {
+        selected,
+        correct: isCorrect,
+      },
+    });
+
+    setShowAnswer(true);
   };
 
-  const handlePass = () => {
-    if (timeUp) return;
-    if (passCount >= 1) return;
+  const nextQuestion = () => {
+    if (currentQ >= questions.length - 1) return;
 
-    setPassCount(passCount + 1);
+    setCurrentQ(currentQ + 1);
     setCurrentPlayer((prev) => (prev + 1) % playerState.length);
+    setTimer(20);
+    setShowAnswer(!!answers[currentQ + 1]);
   };
 
-  const handleSkipAfterTimeout = () => {
-    nextQuestion();
+  const prevQuestion = () => {
+    if (currentQ === 0) return;
+
+    setCurrentQ(currentQ - 1);
+    setTimer(20);
+    setShowAnswer(true);
+  };
+
+  const updateScore = (index, amount) => {
+    const updated = [...playerState];
+    updated[index].score += amount;
+    setPlayerState(updated);
+  };
+
+  const removePlayer = (index) => {
+    const updated = playerState.filter((_, i) => i !== index);
+    setPlayerState(updated);
   };
 
   if (currentQ >= questions.length) {
-    return <>
-      <h2>Game Over</h2>
-      <button onClick={() => window.location.reload()}>Play Again</button>
-      <ScoreBoard players={playerState} />
-    </>
+    const winner = [...playerState].sort(
+      (a, b) => b.score - a.score
+    )[0];
+
+    return (
+      <div className="game-over">
+        <h1>🏆 Winner: {winner.name}</h1>
+      </div>
+    );
   }
 
   return (
-    <>
-      <div className="quiz">
+    <div className="quiz-container">
+      <div className="quiz-card">
+        <div className="top-bar">
+          <h2>Turn: {playerState[currentPlayer]?.name}</h2>
+          <h3>
+            Question {currentQ + 1}/{questions.length}
+          </h3>
+        </div>
 
-        {/* TURN DISPLAY */}
-        <h2>Turn: {playerState[currentPlayer].name}</h2>
-        <h3>Time Left: {timer}s</h3>
+        <div
+          className="timer-bar"
+          style={{ width: `${timer * 5}%` }}
+        ></div>
+
+        <p className="timer">{timer}s</p>
 
         <QuestionCard
-          question={questions[currentQ]}
+          question={question}
+          selectedAnswer={answers[currentQ]?.selected}
+          showAnswer={showAnswer}
           onAnswer={handleAnswer}
         />
 
-        <button onClick={handlePass} disabled={timeUp}>
-          Pass
-        </button>
-
-        {/* TIME UP POPUP */}
-        {timeUp && (
-          <div className="popup">
-            <div>
-              <h2>⏰ Time's Up!</h2>
-              <button onClick={handleSkipAfterTimeout}>
-                Next Question
-              </button>
-            </div>
-          </div>
+        {timer === 0 && !showAnswer && (
+          <button
+            className="answer-btn"
+            onClick={() => setShowAnswer(true)}
+          >
+            Show Answer
+          </button>
         )}
+
+        <div className="nav-buttons">
+          <button onClick={prevQuestion} disabled={currentQ === 0}>
+            Previous
+          </button>
+
+          <button
+            onClick={nextQuestion}
+            disabled={!showAnswer}
+          >
+            Next
+          </button>
+        </div>
       </div>
-      <ScoreBoard players={playerState} />
-    </>
+      <ScoreBoard
+        players={playerState}
+        updateScore={updateScore}
+        removePlayer={removePlayer}
+      />
+    </div>
   );
 }
 

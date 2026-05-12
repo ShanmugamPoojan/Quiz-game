@@ -1,22 +1,35 @@
 [
   {
     "question": "What does AI stand for?",
-    "options": ["Artificial Intelligence", "Automated Interface", "Advanced Internet", "Applied Innovation"],
-    "answer": "Artificial Intelligence"
+    "options": [
+      "Artificial Intelligence",
+      "Automated Interface",
+      "Advanced Internet",
+      "Applied Innovation"
+    ],
+    "answer": "Artificial Intelligence",
+    "description": "AI means Artificial Intelligence, enabling machines to simulate human intelligence."
   },
   {
     "question": "Which company owns ChatGPT?",
-    "options": ["Google", "Microsoft", "OpenAI", "Meta"],
-    "answer": "OpenAI"
+    "options": [
+      "Google",
+      "Meta",
+      "Microsoft",
+      "OpenAI"
+    ],
+    "answer": "OpenAI",
+    "description": "ChatGPT is developed by OpenAI."
   },
   {
-    "question": "What is the stock market?",
-    "options": ["Place to buy groceries", "Platform for trading shares", "Banking system", "Crypto exchange"],
-    "answer": "Platform for trading shares"
-  },
-  {
-    "question": "Which technology is used in blockchain?",
-    "options": ["Centralized database", "Distributed ledger", "Cloud storage", "Local storage"],
-    "answer": "Distributed ledger"
+    "question": "Bitcoin is an example of?",
+    "options": [
+      "Cryptocurrency",
+      "Database",
+      "Browser",
+      "Cloud Service"
+    ],
+    "answer": "Cryptocurrency",
+    "description": "Bitcoin is the world's first decentralized cryptocurrency."
   }
 ]
